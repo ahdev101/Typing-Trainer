@@ -1,0 +1,329 @@
+.keyboard-container {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--bg-secondary);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.fullscreen-keyboard-wrapper .keyboard-container {
+  padding: 0.4rem;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.keyboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+.fullscreen-keyboard-wrapper .keyboard-layout {
+  gap: 0.2rem;
+  transform: scale(0.8);
+  transform-origin: center top;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 0.375rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.fullscreen-keyboard-wrapper .keyboard-row {
+  gap: 0.15rem;
+}
+
+.keyboard-spacer {
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+.fullscreen-keyboard-wrapper .keyboard-spacer {
+  width: 1rem;
+}
+
+.space-spacer {
+  width: 3rem;
+  flex-shrink: 0;
+}
+
+.fullscreen-keyboard-wrapper .space-spacer {
+  width: 2rem;
+}
+
+.keyboard-key {
+  min-width: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  padding: 0.25rem;
+  box-sizing: border-box;
+}
+
+.fullscreen-keyboard-wrapper .keyboard-key {
+  min-width: 1.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 0.65rem;
+  padding: 0.15rem;
+}
+
+.key-label {
+  font-size: 0.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: inherit;
+}
+
+.fullscreen-keyboard-wrapper .key-label {
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.fullscreen-keyboard-wrapper .finger-hint {
+  font-size: 0.45rem;
+  margin-top: 0.05rem;
+}
+
+.finger-hint {
+  font-size: 0.625rem;
+  opacity: 0.8;
+  margin-top: 0.125rem;
+  text-transform: capitalize;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* Finger position colors */
+.keyboard-key.finger-pinky-l {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.keyboard-key.finger-ring-l {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.keyboard-key.finger-middle-l {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.keyboard-key.finger-index-l {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  border-color: #6366f1;
+  color: #4c1d95;
+}
+
+.keyboard-key.finger-index-r {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  border-color: #6366f1;
+  color: #4c1d95;
+}
+
+.keyboard-key.finger-middle-r {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.keyboard-key.finger-ring-r {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+.keyboard-key.finger-pinky-r {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+/* Current key highlighting */
+.keyboard-key.key-current {
+  background: var(--accent-gradient);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+  z-index: 10;
+  animation: keyPulse 1s ease-in-out infinite;
+}
+
+@keyframes keyPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.9);
+  }
+}
+
+.key-space {
+  min-width: 14rem;
+  width: 14rem;
+  height: 2.75rem;
+}
+
+.fullscreen-keyboard-wrapper .key-space {
+  min-width: 8.5rem;
+  width: 8.5rem;
+  height: 1.9rem;
+}
+
+.keyboard-key:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Finger legend */
+.finger-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.fullscreen-keyboard-wrapper .finger-legend {
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  gap: 0.4rem;
+  font-size: 0.5rem;
+  transform: scale(0.85);
+  transform-origin: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-color {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  border: 1px solid var(--border-color);
+}
+
+.legend-color.finger-pinky-l {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+.legend-color.finger-ring-l,
+.legend-color.finger-ring-r {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+}
+
+.legend-color.finger-middle-l,
+.legend-color.finger-middle-r {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+}
+
+.legend-color.finger-index-l,
+.legend-color.finger-index-r {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+}
+
+.legend-color.finger-pinky-r {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .keyboard-key {
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] .keyboard-key.finger-pinky-l {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.4), rgba(253, 230, 138, 0.4));
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .keyboard-key.finger-ring-l,
+[data-theme="dark"] .keyboard-key.finger-ring-r {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.4), rgba(191, 219, 254, 0.4));
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .keyboard-key.finger-middle-l,
+[data-theme="dark"] .keyboard-key.finger-middle-r {
+  background: linear-gradient(135deg, rgba(209, 250, 229, 0.4), rgba(167, 243, 208, 0.4));
+  color: #34d399;
+}
+
+[data-theme="dark"] .keyboard-key.finger-index-l,
+[data-theme="dark"] .keyboard-key.finger-index-r {
+  background: linear-gradient(135deg, rgba(224, 231, 255, 0.4), rgba(199, 210, 254, 0.4));
+  color: #818cf8;
+}
+
+[data-theme="dark"] .keyboard-key.finger-pinky-r {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.4), rgba(253, 230, 138, 0.4));
+  color: #fbbf24;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .keyboard-container {
+    padding: 1rem;
+  }
+
+  .keyboard-key {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .key-label {
+    font-size: 0.625rem;
+  }
+
+  .finger-hint {
+    font-size: 0.4rem;
+  }
+
+  .key-space {
+    min-width: 8rem;
+  }
+
+  .keyboard-spacer {
+    width: 1rem;
+  }
+
+  .space-spacer {
+    width: 2rem;
+  }
+
+  .finger-legend {
+    gap: 0.5rem;
+    font-size: 0.625rem;
+  }
+}
+
