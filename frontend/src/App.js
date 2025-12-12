@@ -11,6 +11,7 @@ import Register from './components/Register';
 import Toast from './components/Toast';
 import Settings from './components/Settings';
 import { useAuth } from './context/AuthContext';
+import API_URL from './config';
 
 // Predefined passages for each difficulty level
 const PASSAGES = {
@@ -159,7 +160,7 @@ function App() {
       if (filters.limit) params.append('limit', filters.limit);
       
       const queryString = params.toString();
-      const url = `http://localhost:4000/api/results${queryString ? '?' + queryString : ''}`;
+      const url = `${API_URL}/api/results${queryString ? '?' + queryString : ''}`;
       
       const headers = {};
       if (token) {
@@ -198,7 +199,7 @@ function App() {
         headers['Authorization'] = `Bearer ${token}`;
       }
       
-      const response = await fetch('http://localhost:4000/api/results/stats', { headers });
+      const response = await fetch(`${API_URL}/api/results/stats`, { headers });
       if (response.ok) {
         const data = await response.json();
         setStatistics(data.stats);
@@ -258,7 +259,7 @@ function App() {
       
       console.log('Saving test result:', result);
       
-      const response = await fetch('http://localhost:4000/api/results', {
+      const response = await fetch(`${API_URL}/api/results`, {
         method: 'POST',
         headers,
         body: JSON.stringify(result),
